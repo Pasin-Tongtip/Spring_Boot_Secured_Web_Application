@@ -1,20 +1,29 @@
 package ku.restaurant.security;
 
 
+import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authorization.AuthorizationEventPublisher;
+import org.springframework.security.authorization.AuthorizationResult;
+import org.springframework.security.authorization.event.AuthorizationDeniedEvent;
+import org.springframework.security.authorization.event.AuthorizationGrantedEvent;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+
+import java.util.function.Supplier;
 
 
 @Configuration
@@ -64,8 +73,11 @@ public class SecurityConfig {
                 .sessionManagement(sessionMnt ->                   sessionMnt.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                 )
 
-                // Set unauthorized requests exception handler
-                .exceptionHandling(exceptionHandling ->             exceptionHandling.authenticationEntryPoint(unauthorizedHandler)
+                // Set unauthorized and forbidden requests exception handlers
+                .exceptionHandling(exceptionHandling -> exceptionHandling
+                        .authenticationEntryPoint(unauthorizedHandler)
+                        .accessDeniedHandler((request, response, accessDeniedException) ->
+                                response.sendError(HttpServletResponse.SC_FORBIDDEN, "Error: Forbidden"))
                 )
 
                 // Allow H2 console frames on same origin when enabled
@@ -98,5 +110,30 @@ public class SecurityConfig {
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
+    }
+
+    @Bean
+    public AuthorizationEventPublisher authorizationEventPublisher(
+            ApplicationEventPublisher applicationEventPublisher
+    ) {
+        return new AuthorizationEventPublisher() {
+            @Override
+            public <T> void publishAuthorizationEvent(
+                    Supplier<Authentication> authentication,
+                    T object,
+                    AuthorizationResult result
+            ) {
+                if (result == null) {
+                    return;
+                }
+                if (result.isGranted()) {
+                    applicationEventPublisher.publishEvent(
+                            new AuthorizationGrantedEvent<>(authentication, object, result));
+                } else {
+                    applicationEventPublisher.publishEvent(
+                            new AuthorizationDeniedEvent<>(authentication, object, result));
+                }
+            }
+        };
     }
 }

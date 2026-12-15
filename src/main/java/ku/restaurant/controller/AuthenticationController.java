@@ -30,6 +30,8 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseCookie;
 import java.util.Map;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import com.google.api.client.googleapis.auth.oauth2.GoogleIdToken;
 import com.google.api.client.googleapis.auth.oauth2.GoogleIdTokenVerifier;
@@ -37,12 +39,14 @@ import com.google.api.client.http.javanet.NetHttpTransport;
 import com.google.api.client.json.gson.GsonFactory;
 import ku.restaurant.dto.GoogleAuthRequest;
 import ku.restaurant.entity.User;
+import java.time.Instant;
 import java.util.Collections;
 
 
 @RestController
 @RequestMapping("/api/auth")
 public class AuthenticationController {
+    private static final Logger logger = LoggerFactory.getLogger(AuthenticationController.class);
     private UserService userService;
     private AuthenticationManager authenticationManager;
     private JwtUtil jwtUtils;
@@ -120,7 +124,7 @@ public class AuthenticationController {
 
 
     @PostMapping("/google")
-    public ResponseEntity<?> loginWithGoogle(@RequestBody GoogleAuthRequest request) throws Exception {
+    public ResponseEntity<?> loginWithGoogle(@Valid @RequestBody GoogleAuthRequest request) throws Exception {
         GoogleIdTokenVerifier verifier = new GoogleIdTokenVerifier.Builder(
                 new NetHttpTransport(),
                 new GsonFactory()
@@ -136,6 +140,8 @@ public class AuthenticationController {
         String email = idToken.getPayload().getEmail();
         String name = (String) idToken.getPayload().get("name");
         User user = userService.findOrCreateGoogleUser(email, name);
+        logger.info("{} with role [{}] has successfully logged in using Google at {}",
+                user.getUsername(), user.getRole(), Instant.now());
         String token = jwtUtils.generateToken(user.getUsername());
 
         // Create session cookie
@@ -159,16 +165,21 @@ public class AuthenticationController {
     @GetMapping("/me")
     public ResponseEntity<?> me(HttpServletRequest request) {
         String token = extractTokenFromCookie(request);
-        if (token == null) {
-            return ResponseEntity.status(401).body("No auth token");
+        if (token == null || token.isBlank()) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("No auth token");
         }
 
         String username = jwtUtils.getUsernameFromToken(token);
         if (username == null) {
-            return ResponseEntity.status(401).body("Invalid token");
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid token");
         }
 
-        return ResponseEntity.ok(new UserInfoResponse(username));
+        User user = userService.findByUsername(username);
+        if (user == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("User not found");
+        }
+
+        return ResponseEntity.ok(new UserInfoResponse(username, user.getRole()));
     }
 
     private String extractTokenFromCookie(HttpServletRequest request) {

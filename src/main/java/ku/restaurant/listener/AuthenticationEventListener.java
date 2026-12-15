@@ -8,10 +8,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.event.EventListener;
 import org.springframework.security.authentication.event.AuthenticationFailureBadCredentialsEvent;
 import org.springframework.security.authentication.event.AuthenticationSuccessEvent;
+import org.springframework.security.core.GrantedAuthority;
 import org.springframework.stereotype.Component;
 
-
 import java.time.Instant;
+import java.util.stream.Collectors;
 
 
 @Component
@@ -32,8 +33,11 @@ public class AuthenticationEventListener {
     @EventListener
     public void onSuccess(AuthenticationSuccessEvent event) {
         String username = event.getAuthentication().getName();
-        logger.info(username + " has successfully logged in at "
-                + Instant.now());
+        String roles = event.getAuthentication().getAuthorities().stream()
+                .map(GrantedAuthority::getAuthority)
+                .collect(Collectors.joining(", "));
+        logger.info("{} with roles [{}] has successfully logged in at {}",
+                username, roles, Instant.now());
     }
 
 

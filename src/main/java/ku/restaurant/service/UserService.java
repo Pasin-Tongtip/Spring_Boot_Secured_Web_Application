@@ -29,6 +29,10 @@ public class UserService {
         return userRepository.existsByUsername(username);
     }
 
+    public User findByUsername(String username) {
+        return userRepository.findByUsername(username);
+    }
+
 
     public void createUser(SignupRequest request) {
         User dao = new User();
