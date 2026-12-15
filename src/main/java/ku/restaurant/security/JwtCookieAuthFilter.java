@@ -29,6 +29,15 @@ public class JwtCookieAuthFilter extends OncePerRequestFilter {
     private HandlerExceptionResolver resolver;
 
     @Override
+    protected boolean shouldNotFilter(HttpServletRequest request) {
+        String path = request.getServletPath();
+        return path.equals("/api/auth/login")
+                || path.equals("/api/auth/signup")
+                || path.equals("/api/auth/google")
+                || path.equals("/api/auth/logout");
+    }
+
+    @Override
     protected void doFilterInternal(HttpServletRequest request,
                                     HttpServletResponse response,
                                     FilterChain filterChain) throws
@@ -48,7 +57,7 @@ public class JwtCookieAuthFilter extends OncePerRequestFilter {
                 }
             }
 
-            if (token != null && jwtUtil.validateJwtToken(token)) {
+            if (token != null && !token.isBlank() && jwtUtil.validateJwtToken(token)) {
                 String username = jwtUtil.getUsernameFromToken(token);
 
                 UserDetails userDetails =

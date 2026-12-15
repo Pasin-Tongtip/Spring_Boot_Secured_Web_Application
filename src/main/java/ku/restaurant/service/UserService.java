@@ -40,6 +40,7 @@ public class UserService {
         dao.setPassword(encoder.encode(request.getPassword()));
         dao.setName(request.getName());
         dao.setRole("ROLE_USER");
+        dao.setProvider("LOCAL");
         dao.setCreatedAt(Instant.now());
 
 
@@ -55,6 +56,7 @@ public class UserService {
             dao.setName(name);
             dao.setPassword(encoder.encode("NO_PASSWORD"));
             dao.setRole("ROLE_USER");
+            dao.setProvider("GOOGLE");
             dao.setCreatedAt( Instant.now() );
             user = userRepository.save(dao);
         }

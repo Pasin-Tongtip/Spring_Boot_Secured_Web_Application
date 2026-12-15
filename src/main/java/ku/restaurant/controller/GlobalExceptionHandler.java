@@ -73,63 +73,63 @@ public class GlobalExceptionHandler {
     public ResponseEntity<String> handleUsernameNotFoundException(
             UsernameNotFoundException ex) {
         logger.warn("User not found during authentication: {}", ex.getMessage());
-        return new ResponseEntity<>(ex.getMessage(), HttpStatus.UNAUTHORIZED);
+        return new ResponseEntity<>("Invalid username or password", HttpStatus.UNAUTHORIZED);
     }
 
     @ExceptionHandler(AuthenticationException.class)
     public ResponseEntity<String> handleAuthenticationException(
             AuthenticationException ex) {
         logger.warn("Authentication error: {}", ex.getMessage());
-        return new ResponseEntity<>("Unauthorized: " + ex.getMessage(), HttpStatus.UNAUTHORIZED);
+        return new ResponseEntity<>("Unauthorized", HttpStatus.UNAUTHORIZED);
     }
 
     @ExceptionHandler(AccessDeniedException.class)
     public ResponseEntity<String> handleAccessDeniedException(
             AccessDeniedException ex) {
         logger.warn("Access denied: {}", ex.getMessage());
-        return new ResponseEntity<>("Forbidden: " + ex.getMessage(), HttpStatus.FORBIDDEN);
+        return new ResponseEntity<>("Forbidden", HttpStatus.FORBIDDEN);
     }
 
     @ExceptionHandler(SecurityException.class)
     public ResponseEntity<String> handleJwtSecurityException(
             SecurityException ex) {
         logger.error("Invalid JWT signature: {}", ex.getMessage());
-        return new ResponseEntity<>("Invalid JWT signature: " + ex.getMessage(), HttpStatus.UNAUTHORIZED);
+        return new ResponseEntity<>("Invalid JWT signature", HttpStatus.UNAUTHORIZED);
     }
 
     @ExceptionHandler(MalformedJwtException.class)
     public ResponseEntity<String> handleMalformedJwtException(
             MalformedJwtException ex) {
         logger.error("Invalid JWT token: {}", ex.getMessage());
-        return new ResponseEntity<>("Invalid JWT token: " + ex.getMessage(), HttpStatus.UNAUTHORIZED);
+        return new ResponseEntity<>("Invalid JWT token", HttpStatus.UNAUTHORIZED);
     }
 
     @ExceptionHandler(ExpiredJwtException.class)
     public ResponseEntity<String> handleExpiredJwtException(
             ExpiredJwtException ex) {
         logger.error("JWT token is expired: {}", ex.getMessage());
-        return new ResponseEntity<>("JWT token is expired: " + ex.getMessage(), HttpStatus.UNAUTHORIZED);
+        return new ResponseEntity<>("JWT token is expired", HttpStatus.UNAUTHORIZED);
     }
 
     @ExceptionHandler(UnsupportedJwtException.class)
     public ResponseEntity<String> handleUnsupportedJwtException(
             UnsupportedJwtException ex) {
         logger.error("JWT token is unsupported: {}", ex.getMessage());
-        return new ResponseEntity<>("JWT token is unsupported: " + ex.getMessage(), HttpStatus.UNAUTHORIZED);
+        return new ResponseEntity<>("JWT token is unsupported", HttpStatus.UNAUTHORIZED);
     }
 
     @ExceptionHandler(JwtException.class)
     public ResponseEntity<String> handleJwtException(
             JwtException ex) {
         logger.error("JWT error: {}", ex.getMessage());
-        return new ResponseEntity<>("Invalid JWT token: " + ex.getMessage(), HttpStatus.UNAUTHORIZED);
+        return new ResponseEntity<>("Invalid JWT token", HttpStatus.UNAUTHORIZED);
     }
 
     @ExceptionHandler(GeneralSecurityException.class)
     public ResponseEntity<String> handleGeneralSecurityException(
             GeneralSecurityException ex) {
         logger.error("Security verification failed: {}", ex.getMessage());
-        return new ResponseEntity<>("Security verification failed: " + ex.getMessage(), HttpStatus.UNAUTHORIZED);
+        return new ResponseEntity<>("Security verification failed", HttpStatus.UNAUTHORIZED);
     }
 
     @ExceptionHandler(IllegalArgumentException.class)

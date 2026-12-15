@@ -740,3 +740,127 @@ Caused by: java.net.ConnectException: Connection refused
 	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:367) ~[postgresql-42.7.13.jar:42.7.13]
 	... 140 common frames omitted
 
+2026-12-16T02:54:06.022+07:00  INFO 70841 --- [restaurant] [main] k.restaurant.RestaurantApplicationTests  : Starting RestaurantApplicationTests using Java 25.0.4.1 with PID 70841 (started by pasintongtip in /Users/pasintongtip/Third_year/Software Security/Lab1&2-2026-10-12/restaurant)
+2026-12-16T02:54:06.023+07:00  INFO 70841 --- [restaurant] [main] k.restaurant.RestaurantApplicationTests  : The following 1 profile is active: "test"
+2026-12-16T02:54:06.281+07:00  INFO 70841 --- [restaurant] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-16T02:54:06.302+07:00  INFO 70841 --- [restaurant] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 17 ms. Found 2 JPA repository interfaces.
+2026-12-16T02:54:06.679+07:00  INFO 70841 --- [restaurant] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-16T02:54:06.692+07:00  INFO 70841 --- [restaurant] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-16T02:54:06.757+07:00  INFO 70841 --- [restaurant] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:restaurant user=SA
+2026-12-16T02:54:06.758+07:00  INFO 70841 --- [restaurant] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-16T02:54:06.770+07:00  WARN 70841 --- [restaurant] [main] org.hibernate.orm.deprecation            : HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-12-16T02:54:07.214+07:00  INFO 70841 --- [restaurant] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-16T02:54:07.247+07:00  INFO 70841 --- [restaurant] [main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-16T02:54:07.317+07:00  INFO 70841 --- [restaurant] [main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name customUserDetailsService
+2026-12-16T02:54:07.357+07:00  WARN 70841 --- [restaurant] [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-16T02:54:07.529+07:00  INFO 70841 --- [restaurant] [main] o.s.b.h.a.H2ConsoleAutoConfiguration     : H2 console available at '/h2-console/'. Database available at 'jdbc:h2:mem:restaurant'
+2026-12-16T02:54:07.573+07:00  INFO 70841 --- [restaurant] [main] k.restaurant.RestaurantApplicationTests  : Started RestaurantApplicationTests in 1.666 seconds (process running for 2.165)
+2026-12-16T02:54:07.875+07:00  INFO 70841 --- [restaurant] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-16T02:54:07.875+07:00  INFO 70841 --- [restaurant] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-16T02:54:07.876+07:00  INFO 70841 --- [restaurant] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-12-16T03:05:08.154+07:00  INFO 74667 --- [restaurant] [main] ku.restaurant.AuthFlowIntegrationTests   : Starting AuthFlowIntegrationTests using Java 25.0.4.1 with PID 74667 (started by pasintongtip in /Users/pasintongtip/Third_year/Software Security/Lab1&2-2026-10-12/restaurant)
+2026-12-16T03:05:08.155+07:00  INFO 74667 --- [restaurant] [main] ku.restaurant.AuthFlowIntegrationTests   : The following 1 profile is active: "test"
+2026-12-16T03:05:08.415+07:00  INFO 74667 --- [restaurant] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-16T03:05:08.436+07:00  INFO 74667 --- [restaurant] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 17 ms. Found 2 JPA repository interfaces.
+2026-12-16T03:05:08.842+07:00  INFO 74667 --- [restaurant] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-16T03:05:08.854+07:00  INFO 74667 --- [restaurant] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-16T03:05:08.918+07:00  INFO 74667 --- [restaurant] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:restaurant user=SA
+2026-12-16T03:05:08.919+07:00  INFO 74667 --- [restaurant] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-16T03:05:08.931+07:00  WARN 74667 --- [restaurant] [main] org.hibernate.orm.deprecation            : HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-12-16T03:05:09.346+07:00  INFO 74667 --- [restaurant] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-16T03:05:09.379+07:00  INFO 74667 --- [restaurant] [main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-16T03:05:09.451+07:00  INFO 74667 --- [restaurant] [main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name customUserDetailsService
+2026-12-16T03:05:09.484+07:00  WARN 74667 --- [restaurant] [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-16T03:05:09.685+07:00  INFO 74667 --- [restaurant] [main] o.s.b.h.a.H2ConsoleAutoConfiguration     : H2 console available at '/h2-console/'. Database available at 'jdbc:h2:mem:restaurant'
+2026-12-16T03:05:09.699+07:00  INFO 74667 --- [restaurant] [main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-16T03:05:09.699+07:00  INFO 74667 --- [restaurant] [main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-16T03:05:09.701+07:00  INFO 74667 --- [restaurant] [main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-16T03:05:09.741+07:00  INFO 74667 --- [restaurant] [main] ku.restaurant.AuthFlowIntegrationTests   : Started AuthFlowIntegrationTests in 1.719 seconds (process running for 2.256)
+2026-12-16T03:05:10.290+07:00  INFO 74667 --- [restaurant] [main] k.r.listener.AuthorizationEventListener  : Access granted for user [googleuser@ku.th] with roles [ROLE_USER] to GET /api/auth/me at 2026-12-15T20:05:10.290271Z
+2026-12-16T03:05:10.330+07:00  INFO 74667 --- [restaurant] [main] k.r.listener.AuthorizationEventListener  : Access granted for user [googleuser@ku.th] with roles [ROLE_USER] to GET /api/restaurants at 2026-12-15T20:05:10.330785Z
+2026-12-16T03:05:10.352+07:00  INFO 74667 --- [restaurant] [main] k.r.listener.AuthorizationEventListener  : Access granted for user [googleuser@ku.th] with roles [ROLE_USER] to POST /api/auth/logout at 2026-12-15T20:05:10.352722Z
+2026-12-16T03:05:10.361+07:00  WARN 74667 --- [restaurant] [main] ku.restaurant.security.JwtUtil           : JWT token has been invalidated or is not in token store
+2026-12-16T03:05:10.361+07:00  INFO 74667 --- [restaurant] [main] k.r.listener.AuthorizationEventListener  : Access granted for user [anonymousUser] with roles [ROLE_ANONYMOUS] to GET /api/auth/me at 2026-12-15T20:05:10.361787Z
+2026-12-16T03:05:10.362+07:00  WARN 74667 --- [restaurant] [main] ku.restaurant.security.JwtUtil           : JWT token has been invalidated or is not in token store
+2026-12-16T03:05:10.363+07:00  WARN 74667 --- [restaurant] [main] ku.restaurant.security.JwtUtil           : JWT token has been invalidated or is not in token store
+2026-12-16T03:05:10.363+07:00  WARN 74667 --- [restaurant] [main] k.r.listener.AuthorizationEventListener  : Access denied for user [anonymousUser] with roles [ROLE_ANONYMOUS] to GET /api/restaurants at 2026-12-15T20:05:10.363399Z
+2026-12-16T03:05:10.363+07:00  WARN 74667 --- [restaurant] [main] k.r.security.UnauthorizedEntryPointJwt   : Unauthorized access attempt to GET /api/restaurants: Full authentication is required to access this resource
+2026-12-16T03:05:10.369+07:00  INFO 74667 --- [restaurant] [main] k.r.listener.AuthorizationEventListener  : Access granted for user [anonymousUser] with roles [ROLE_ANONYMOUS] to POST /api/auth/google at 2026-12-15T20:05:10.369478Z
+2026-12-16T03:05:10.391+07:00 ERROR 74667 --- [restaurant] [main] k.r.controller.GlobalExceptionHandler    : JSON Input Error: {credential=Credential is mandatory}
+2026-12-16T03:05:10.397+07:00  INFO 74667 --- [restaurant] [main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [ku.restaurant.RestaurantApplicationTests]: RestaurantApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-16T03:05:10.398+07:00  INFO 74667 --- [restaurant] [main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration ku.restaurant.RestaurantApplication for test class ku.restaurant.RestaurantApplicationTests
+2026-12-16T03:05:10.398+07:00  INFO 74667 --- [restaurant] [main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [ku.restaurant.RestaurantApplicationTests]: RestaurantApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-16T03:05:10.398+07:00  INFO 74667 --- [restaurant] [main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration ku.restaurant.RestaurantApplication for test class ku.restaurant.RestaurantApplicationTests
+2026-12-16T03:05:10.414+07:00  INFO 74667 --- [restaurant] [main] k.restaurant.RestaurantApplicationTests  : Starting RestaurantApplicationTests using Java 25.0.4.1 with PID 74667 (started by pasintongtip in /Users/pasintongtip/Third_year/Software Security/Lab1&2-2026-10-12/restaurant)
+2026-12-16T03:05:10.414+07:00  INFO 74667 --- [restaurant] [main] k.restaurant.RestaurantApplicationTests  : The following 1 profile is active: "test"
+2026-12-16T03:05:10.465+07:00  INFO 74667 --- [restaurant] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-16T03:05:10.469+07:00  INFO 74667 --- [restaurant] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 3 ms. Found 2 JPA repository interfaces.
+2026-12-16T03:05:10.501+07:00  INFO 74667 --- [restaurant] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-16T03:05:10.502+07:00  INFO 74667 --- [restaurant] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-12-16T03:05:10.503+07:00  INFO 74667 --- [restaurant] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection conn10: url=jdbc:h2:mem:restaurant user=SA
+2026-12-16T03:05:10.503+07:00  INFO 74667 --- [restaurant] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-12-16T03:05:10.503+07:00  WARN 74667 --- [restaurant] [main] org.hibernate.orm.deprecation            : HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-12-16T03:05:10.520+07:00  INFO 74667 --- [restaurant] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-16T03:05:10.531+07:00  INFO 74667 --- [restaurant] [main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name customUserDetailsService
+2026-12-16T03:05:10.541+07:00  WARN 74667 --- [restaurant] [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-16T03:05:10.587+07:00  INFO 74667 --- [restaurant] [main] o.s.b.h.a.H2ConsoleAutoConfiguration     : H2 console available at '/h2-console/'. Database available at 'jdbc:h2:mem:restaurant'
+2026-12-16T03:05:10.600+07:00  INFO 74667 --- [restaurant] [main] k.restaurant.RestaurantApplicationTests  : Started RestaurantApplicationTests in 0.199 seconds (process running for 3.115)
+2026-12-16T03:05:10.611+07:00  INFO 74667 --- [restaurant] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-16T03:05:10.612+07:00  INFO 74667 --- [restaurant] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-16T03:05:10.613+07:00  INFO 74667 --- [restaurant] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-12-16T03:05:10.614+07:00  INFO 74667 --- [restaurant] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-16T03:05:10.615+07:00  INFO 74667 --- [restaurant] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown initiated...
+2026-12-16T03:05:10.644+07:00  INFO 74667 --- [restaurant] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown completed.
+2026-12-16T03:07:53.953+07:00  INFO 75737 --- [restaurant] [main] ku.restaurant.AuthFlowIntegrationTests   : Starting AuthFlowIntegrationTests using Java 25.0.4.1 with PID 75737 (started by pasintongtip in /Users/pasintongtip/Third_year/Software Security/Lab1&2-2026-10-12/restaurant)
+2026-12-16T03:07:53.954+07:00  INFO 75737 --- [restaurant] [main] ku.restaurant.AuthFlowIntegrationTests   : The following 1 profile is active: "test"
+2026-12-16T03:07:54.219+07:00  INFO 75737 --- [restaurant] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-16T03:07:54.239+07:00  INFO 75737 --- [restaurant] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 17 ms. Found 2 JPA repository interfaces.
+2026-12-16T03:07:54.680+07:00  INFO 75737 --- [restaurant] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-16T03:07:54.697+07:00  INFO 75737 --- [restaurant] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-16T03:07:54.771+07:00  INFO 75737 --- [restaurant] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:restaurant user=SA
+2026-12-16T03:07:54.772+07:00  INFO 75737 --- [restaurant] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-16T03:07:54.785+07:00  WARN 75737 --- [restaurant] [main] org.hibernate.orm.deprecation            : HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-12-16T03:07:55.224+07:00  INFO 75737 --- [restaurant] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-16T03:07:55.255+07:00  INFO 75737 --- [restaurant] [main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-16T03:07:55.327+07:00  INFO 75737 --- [restaurant] [main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name customUserDetailsService
+2026-12-16T03:07:55.359+07:00  WARN 75737 --- [restaurant] [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-16T03:07:55.552+07:00  INFO 75737 --- [restaurant] [main] o.s.b.h.a.H2ConsoleAutoConfiguration     : H2 console available at '/h2-console/'. Database available at 'jdbc:h2:mem:restaurant'
+2026-12-16T03:07:55.567+07:00  INFO 75737 --- [restaurant] [main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-16T03:07:55.567+07:00  INFO 75737 --- [restaurant] [main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-16T03:07:55.568+07:00  INFO 75737 --- [restaurant] [main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-16T03:07:55.614+07:00  INFO 75737 --- [restaurant] [main] ku.restaurant.AuthFlowIntegrationTests   : Started AuthFlowIntegrationTests in 1.788 seconds (process running for 2.344)
+2026-12-16T03:07:56.226+07:00  INFO 75737 --- [restaurant] [main] k.r.listener.AuthorizationEventListener  : Access granted for user [googleuser@ku.th] with roles [ROLE_USER] to GET /api/auth/me at 2026-12-15T20:07:56.226876Z
+2026-12-16T03:07:56.271+07:00  INFO 75737 --- [restaurant] [main] k.r.listener.AuthorizationEventListener  : Access granted for user [googleuser@ku.th] with roles [ROLE_USER] to GET /api/restaurants at 2026-12-15T20:07:56.271990Z
+2026-12-16T03:07:56.294+07:00  INFO 75737 --- [restaurant] [main] k.r.listener.AuthorizationEventListener  : Access granted for user [googleuser@ku.th] with roles [ROLE_USER] to POST /api/auth/logout at 2026-12-15T20:07:56.294078Z
+2026-12-16T03:07:56.301+07:00  WARN 75737 --- [restaurant] [main] ku.restaurant.security.JwtUtil           : JWT token has been invalidated or is not in token store
+2026-12-16T03:07:56.301+07:00  INFO 75737 --- [restaurant] [main] k.r.listener.AuthorizationEventListener  : Access granted for user [anonymousUser] with roles [ROLE_ANONYMOUS] to GET /api/auth/me at 2026-12-15T20:07:56.301420Z
+2026-12-16T03:07:56.301+07:00  WARN 75737 --- [restaurant] [main] ku.restaurant.security.JwtUtil           : JWT token has been invalidated or is not in token store
+2026-12-16T03:07:56.302+07:00  WARN 75737 --- [restaurant] [main] ku.restaurant.security.JwtUtil           : JWT token has been invalidated or is not in token store
+2026-12-16T03:07:56.303+07:00  WARN 75737 --- [restaurant] [main] k.r.listener.AuthorizationEventListener  : Access denied for user [anonymousUser] with roles [ROLE_ANONYMOUS] to GET /api/restaurants at 2026-12-15T20:07:56.303025Z
+2026-12-16T03:07:56.303+07:00  WARN 75737 --- [restaurant] [main] k.r.security.UnauthorizedEntryPointJwt   : Unauthorized access attempt to GET /api/restaurants: Full authentication is required to access this resource
+2026-12-16T03:07:56.310+07:00  INFO 75737 --- [restaurant] [main] k.r.listener.AuthorizationEventListener  : Access granted for user [anonymousUser] with roles [ROLE_ANONYMOUS] to POST /api/auth/google at 2026-12-15T20:07:56.310323Z
+2026-12-16T03:07:56.332+07:00 ERROR 75737 --- [restaurant] [main] k.r.controller.GlobalExceptionHandler    : JSON Input Error: {credential=Credential is mandatory}
+2026-12-16T03:07:56.339+07:00  INFO 75737 --- [restaurant] [main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [ku.restaurant.RestaurantApplicationTests]: RestaurantApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-16T03:07:56.340+07:00  INFO 75737 --- [restaurant] [main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration ku.restaurant.RestaurantApplication for test class ku.restaurant.RestaurantApplicationTests
+2026-12-16T03:07:56.340+07:00  INFO 75737 --- [restaurant] [main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [ku.restaurant.RestaurantApplicationTests]: RestaurantApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-16T03:07:56.340+07:00  INFO 75737 --- [restaurant] [main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration ku.restaurant.RestaurantApplication for test class ku.restaurant.RestaurantApplicationTests
+2026-12-16T03:07:56.358+07:00  INFO 75737 --- [restaurant] [main] k.restaurant.RestaurantApplicationTests  : Starting RestaurantApplicationTests using Java 25.0.4.1 with PID 75737 (started by pasintongtip in /Users/pasintongtip/Third_year/Software Security/Lab1&2-2026-10-12/restaurant)
+2026-12-16T03:07:56.358+07:00  INFO 75737 --- [restaurant] [main] k.restaurant.RestaurantApplicationTests  : The following 1 profile is active: "test"
+2026-12-16T03:07:56.412+07:00  INFO 75737 --- [restaurant] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-16T03:07:56.420+07:00  INFO 75737 --- [restaurant] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 7 ms. Found 2 JPA repository interfaces.
+2026-12-16T03:07:56.492+07:00  INFO 75737 --- [restaurant] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-16T03:07:56.493+07:00  INFO 75737 --- [restaurant] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-12-16T03:07:56.493+07:00  INFO 75737 --- [restaurant] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection conn10: url=jdbc:h2:mem:restaurant user=SA
+2026-12-16T03:07:56.493+07:00  INFO 75737 --- [restaurant] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-12-16T03:07:56.493+07:00  WARN 75737 --- [restaurant] [main] org.hibernate.orm.deprecation            : HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-12-16T03:07:56.509+07:00  INFO 75737 --- [restaurant] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-16T03:07:56.522+07:00  INFO 75737 --- [restaurant] [main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name customUserDetailsService
+2026-12-16T03:07:56.531+07:00  WARN 75737 --- [restaurant] [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-16T03:07:56.575+07:00  INFO 75737 --- [restaurant] [main] o.s.b.h.a.H2ConsoleAutoConfiguration     : H2 console available at '/h2-console/'. Database available at 'jdbc:h2:mem:restaurant'
+2026-12-16T03:07:56.587+07:00  INFO 75737 --- [restaurant] [main] k.restaurant.RestaurantApplicationTests  : Started RestaurantApplicationTests in 0.244 seconds (process running for 3.317)
+2026-12-16T03:07:56.596+07:00  INFO 75737 --- [restaurant] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-16T03:07:56.597+07:00  INFO 75737 --- [restaurant] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-16T03:07:56.598+07:00  INFO 75737 --- [restaurant] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-12-16T03:07:56.599+07:00  INFO 75737 --- [restaurant] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-16T03:07:56.599+07:00  INFO 75737 --- [restaurant] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown initiated...
+2026-12-16T03:07:56.634+07:00  INFO 75737 --- [restaurant] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown completed.

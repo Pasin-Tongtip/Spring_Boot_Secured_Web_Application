@@ -6,6 +6,7 @@ export default function Restaurant() {
   const [restaurants, setRestaurants] = useState([])
   const [user, setUser] = useState(null)
   const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
   const navigate = useNavigate()
 
   useEffect(() => {
@@ -19,9 +20,17 @@ export default function Restaurant() {
         const res = await api.get('/api/restaurants')
         setRestaurants(res.data.content)
 
-      } catch (error) {
-        console.error(error)
-        navigate('/login') // if not authenticated, go to login
+      } catch (err) {
+        console.error(err)
+        if (err?.response?.status === 401) {
+          navigate('/login') // if not authenticated, go to login
+        } else {
+          setError(
+            err?.response?.data ||
+            err?.message ||
+            'Failed to load restaurants.'
+          )
+        }
       } finally {
         setLoading(false)
       }
@@ -33,7 +42,9 @@ export default function Restaurant() {
   async function handleLogout() {
     try {
       await api.post('/api/auth/logout')
-    } catch (_) {}
+    } catch (err) {
+      console.error(err)
+    }
     navigate('/login')
   }
 
@@ -41,14 +52,30 @@ export default function Restaurant() {
     return <div style={{ padding: '2rem' }}>Loading...</div>
   }
 
+  if (error) {
+    return (
+      <div style={{ padding: '2rem', color: 'red' }}>
+        <p>{String(error)}</p>
+        <button onClick={() => navigate('/login')}>Back to Login</button>
+      </div>
+    )
+  }
+
   return (
     <div style={{ padding: '2rem' }}>
       <h1>Restaurant List</h1>
-      <p>Welcome, <strong>{user.username}</strong></p>
+      <p>Welcome, <strong>{user?.username}</strong> ({user?.role})</p>
 
-      <button onClick={handleLogout} style={{ marginBottom: '1rem' }}>
-        Logout
-      </button>
+      <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1rem' }}>
+        {user?.role === 'ROLE_ADMIN' && (
+          <button onClick={() => navigate('/restaurant/add')}>
+            Add Restaurant
+          </button>
+        )}
+        <button onClick={handleLogout}>
+          Logout
+        </button>
+      </div>
       
       <table border="1" cellPadding="8" style={{ marginTop: '1rem', borderCollapse: 'collapse' }}>
         <thead>

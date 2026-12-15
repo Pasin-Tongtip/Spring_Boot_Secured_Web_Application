@@ -22,6 +22,7 @@ public class User {
     @Convert(converter = AttributeEncryptor.class)
     private String name;
     private String role;
+    private String provider;
     private Instant createdAt;
 
 
@@ -65,6 +66,14 @@ public class User {
 
     public void setRole(String role) {
         this.role = role;
+    }
+
+    public String getProvider() {
+        return provider;
+    }
+
+    public void setProvider(String provider) {
+        this.provider = provider;
     }
 
     public Instant getCreatedAt() {

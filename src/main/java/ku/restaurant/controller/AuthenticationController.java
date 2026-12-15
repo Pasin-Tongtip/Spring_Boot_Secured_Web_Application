@@ -116,7 +116,7 @@ public class AuthenticationController {
                         .secure(true)
                         .path("/")
                         .maxAge(0)       // expires immediately
-                        .sameSite("None")
+                        .sameSite("Strict")
                         .build();
         response.addHeader("Set-Cookie", cleared.toString());
         return ResponseEntity.ok("Logged out");
@@ -167,6 +167,10 @@ public class AuthenticationController {
         String token = extractTokenFromCookie(request);
         if (token == null || token.isBlank()) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("No auth token");
+        }
+
+        if (!jwtUtils.validateJwtToken(token)) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid token");
         }
 
         String username = jwtUtils.getUsernameFromToken(token);

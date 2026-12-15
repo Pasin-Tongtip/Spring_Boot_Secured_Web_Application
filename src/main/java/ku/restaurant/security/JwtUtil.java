@@ -59,6 +59,10 @@ public class JwtUtil {
             Jwts.parser()
                     .verifyWith(key).build()
                     .parseSignedClaims(token);
+            if (!tokenStore.containsKey(token)) {
+                logger.warn("JWT token has been invalidated or is not in token store");
+                return false;
+            }
             return true;
         } catch (SecurityException e) {
             logger.error("Invalid JWT signature: {}", e.getMessage());
