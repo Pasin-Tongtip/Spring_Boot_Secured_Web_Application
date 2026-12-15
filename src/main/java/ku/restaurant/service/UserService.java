@@ -7,8 +7,6 @@ import ku.restaurant.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-
-
 import java.time.Instant;
 
 
@@ -42,5 +40,20 @@ public class UserService {
 
 
         userRepository.save(dao);
+    }
+
+
+    public User findOrCreateGoogleUser(String email, String name) {
+        User user = userRepository.findByUsername(email);
+        if (user == null) {
+            User dao = new User();
+            dao.setUsername(email);
+            dao.setName(name);
+            dao.setPassword(encoder.encode("NO_PASSWORD"));
+            dao.setRole("ROLE_USER");
+            dao.setCreatedAt( Instant.now() );
+            user = userRepository.save(dao);
+        }
+        return user;
     }
 }
