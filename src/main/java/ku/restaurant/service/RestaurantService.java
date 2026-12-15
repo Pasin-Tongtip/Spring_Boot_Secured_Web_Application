@@ -50,7 +50,15 @@ public class RestaurantService {
 
     public Restaurant update(RestaurantRequest requestBody) {
         UUID id = requestBody.getId();
-        Restaurant record = repository.findById(id).get();
+        if (id == null) {
+            throw new IllegalArgumentException("Restaurant id is required");
+        }
+        Restaurant record = repository.findById(id).orElseThrow(() ->
+                new EntityNotFoundException("Restaurant not found"));
+        if (!record.getName().equals(requestBody.getName())
+                && repository.existsByName(requestBody.getName())) {
+            throw new EntityExistsException("Restaurant name already exists");
+        }
         record.setName(requestBody.getName());
         record.setRating(requestBody.getRating());
         record.setLocation(requestBody.getLocation());
@@ -59,7 +67,8 @@ public class RestaurantService {
     }
 
     public Restaurant delete(UUID id) {
-        Restaurant record = repository.findById(id).get();
+        Restaurant record = repository.findById(id).orElseThrow(() ->
+                new EntityNotFoundException("Restaurant not found"));
         repository.deleteById(id);
         return record;
     }

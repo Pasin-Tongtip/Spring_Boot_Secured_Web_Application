@@ -7,10 +7,13 @@ import jakarta.annotation.PostConstruct;
 import javax.crypto.BadPaddingException;
 import javax.crypto.Cipher;
 import javax.crypto.IllegalBlockSizeException;
+import javax.crypto.NoSuchPaddingException;
 import javax.crypto.spec.SecretKeySpec;
 import jakarta.persistence.AttributeConverter;
+import java.nio.charset.StandardCharsets;
 import java.security.InvalidKeyException;
 import java.security.Key;
+import java.security.NoSuchAlgorithmException;
 import java.util.Base64;
 
 @Component
@@ -21,24 +24,27 @@ public class AttributeEncryptor implements AttributeConverter<String, String> {
     private static final String AES = "AES";
 
     private Key key;
-    private Cipher cipher;
 
     @PostConstruct
-    public void init() throws Exception {
-        key = new SecretKeySpec(SECRET.getBytes(), AES);
-        cipher = Cipher.getInstance(AES);
+    public void init() {
+        key = new SecretKeySpec(SECRET.getBytes(StandardCharsets.UTF_8), AES);
     }
 
     @Override
     public String convertToDatabaseColumn(String attribute) {
+        if (attribute == null) {
+            return null;
+        }
         try {
+            Cipher cipher = Cipher.getInstance(AES);
             cipher.init(Cipher.ENCRYPT_MODE, key);
 
             return Base64
                     .getEncoder()
-                    .encodeToString(cipher.doFinal(attribute.getBytes()));
+                    .encodeToString(cipher.doFinal(attribute.getBytes(StandardCharsets.UTF_8)));
 
-        } catch (IllegalBlockSizeException | BadPaddingException
+        } catch (NoSuchAlgorithmException | NoSuchPaddingException
+                 | IllegalBlockSizeException | BadPaddingException
                  | InvalidKeyException e) {
             throw new IllegalStateException(e);
         }
@@ -46,14 +52,20 @@ public class AttributeEncryptor implements AttributeConverter<String, String> {
 
     @Override
     public String convertToEntityAttribute(String dbData) {
+        if (dbData == null) {
+            return null;
+        }
         try {
+            Cipher cipher = Cipher.getInstance(AES);
             cipher.init(Cipher.DECRYPT_MODE, key);
 
             return new String(
                     cipher.doFinal(
-                            Base64.getDecoder().decode(dbData)));
+                            Base64.getDecoder().decode(dbData)),
+                    StandardCharsets.UTF_8);
 
-        } catch (InvalidKeyException | BadPaddingException
+        } catch (NoSuchAlgorithmException | NoSuchPaddingException
+                 | InvalidKeyException | BadPaddingException
                  | IllegalBlockSizeException e) {
             throw new IllegalStateException(e);
         }

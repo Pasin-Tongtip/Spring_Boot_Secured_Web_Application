@@ -11,9 +11,6 @@ import org.springframework.security.authentication.event.AuthenticationSuccessEv
 import org.springframework.stereotype.Component;
 
 
-import org.springframework.security.core.userdetails.User;
-
-
 import java.time.Instant;
 
 
@@ -34,15 +31,15 @@ public class AuthenticationEventListener {
 
     @EventListener
     public void onSuccess(AuthenticationSuccessEvent event) {
-        User user = (User) event.getAuthentication().getPrincipal();
-        logger.info(user.getUsername() + " has successfully logged in at "
+        String username = event.getAuthentication().getName();
+        logger.info(username + " has successfully logged in at "
                 + Instant.now());
     }
 
 
     @EventListener
     public void onFailure(AuthenticationFailureBadCredentialsEvent event) {
-        String username = (String) event.getAuthentication().getPrincipal();
+        String username = event.getAuthentication().getName();
 
 
         if (userService.userExists(username))

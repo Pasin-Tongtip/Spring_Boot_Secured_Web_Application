@@ -35,7 +35,7 @@ public class RestaurantController {
             @RequestParam(value = "sortBy", required = false) String sortBy) {
         if(null == offset) offset = 0;
         if(null == pageSize) pageSize = 10;
-        if(StringUtils.isEmpty(sortBy)) sortBy ="name";
+        if (!StringUtils.hasText(sortBy)) sortBy = "name";
         return service.getRestaurantsPage(PageRequest.of(offset, pageSize, Sort.by(sortBy)));
     }
 
@@ -50,7 +50,7 @@ public class RestaurantController {
     }
 
     @PutMapping("/restaurants")
-    public Restaurant update(@RequestBody RestaurantRequest restaurant) {
+    public Restaurant update(@Valid @RequestBody RestaurantRequest restaurant) {
         return service.update(restaurant);
     }
 

@@ -23,6 +23,9 @@ public class CorsConfig {
         config.addAllowedHeader("*"); // Allow all headers
         config.addAllowedMethod("GET");
         config.addAllowedMethod("POST");
+        config.addAllowedMethod("PUT");
+        config.addAllowedMethod("DELETE");
+        config.addAllowedMethod("OPTIONS");
 
         // expose Set-Cookie header
         config.setExposedHeaders(List.of("Set-Cookie"));

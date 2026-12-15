@@ -2,6 +2,7 @@ package ku.restaurant.security;
 
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -9,7 +10,6 @@ import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
-import org.springframework.security.config.annotation.web.configuration.WebSecurityCustomizer;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -30,12 +30,6 @@ public class SecurityConfig {
 
 
     @Bean
-    public JwtAuthFilter authenticationJwtTokenFilter() {
-        return new JwtAuthFilter();
-    }
-
-
-    @Bean
     public AuthenticationManager authenticationManager(
             AuthenticationConfiguration authenticationConfiguration
     ) throws Exception {
@@ -46,6 +40,16 @@ public class SecurityConfig {
     @Bean
     public JwtCookieAuthFilter authenticationJwtCookieFilter() {
         return new JwtCookieAuthFilter();
+    }
+
+    @Bean
+    public FilterRegistrationBean<JwtCookieAuthFilter> jwtCookieAuthFilterRegistration(
+            JwtCookieAuthFilter filter
+    ) {
+        FilterRegistrationBean<JwtCookieAuthFilter> registration =
+                new FilterRegistrationBean<>(filter);
+        registration.setEnabled(false);
+        return registration;
     }
 
 
@@ -64,17 +68,20 @@ public class SecurityConfig {
                 .exceptionHandling(exceptionHandling ->             exceptionHandling.authenticationEntryPoint(unauthorizedHandler)
                 )
 
+                // Allow H2 console frames on same origin when enabled
+                .headers(headers -> headers.frameOptions(frame -> frame.sameOrigin()))
+
                 // Set permissions on endpoints
                 .authorizeHttpRequests(authorizeRequests ->
                         authorizeRequests
                                 // Our public endpoints
-                                .requestMatchers("/api/auth/**").permitAll()
+                                .requestMatchers("/api/auth/**", "/h2-console/**").permitAll()
 
                                 // Role-based endpoints
                                 .requestMatchers(HttpMethod.GET, "/api/restaurants/**").hasAnyAuthority("ROLE_USER", "ROLE_ADMIN")
                                 .requestMatchers(HttpMethod.POST, "/api/restaurants").hasAnyAuthority("ROLE_ADMIN")
                                 .requestMatchers(HttpMethod.PUT, "/api/restaurants").hasAnyAuthority("ROLE_ADMIN")
-                                .requestMatchers(HttpMethod.DELETE, "/api/restaurants").hasAnyAuthority("ROLE_ADMIN")
+                                .requestMatchers(HttpMethod.DELETE, "/api/restaurants/**").hasAnyAuthority("ROLE_ADMIN")
                                 .requestMatchers("/admin/**").hasAuthority("ROLE_ADMIN")
 
                                 // All other endpoints require authentication
@@ -91,12 +98,5 @@ public class SecurityConfig {
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
-    }
-
-
-    @Bean
-    public WebSecurityCustomizer webSecurityCustomizer() {
-        return (web) -> web.ignoring()
-                .requestMatchers("/h2-console/**");
     }
 }
